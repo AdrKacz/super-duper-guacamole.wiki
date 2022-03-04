@@ -12,6 +12,6 @@ gantt
     section Matchmaking
         Task A : done, s1, 2022-03-04, 2d 
         Task B : active, s21, after s1, 4d
-        Task C : active s22, after s1, 5d 
-        Task C : s3, after s21 22, 4d 
+        Task C : active, s22, after s1, 5d 
+        Task C : s3, after s21 s22, 4d
 ```
