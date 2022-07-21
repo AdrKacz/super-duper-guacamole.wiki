@@ -103,7 +103,7 @@ Value               your-http-uri
     2. Or, enter `Ctrl/Command + Shift + P` and type `Flutter: Select Device`
   2. Select a device from the list *(you can emulate multiple devices)*
 
-5. Open the **Run and Debug** (`Ctrl/Command + Shift + D`) on the left bar, select your build (it should be "awachat (your-stack-name)") for the dropdown menu at the top of the screen, and click the green arrow to start to build (it will build on the device written on the bottom left of your screen)
+5. Open the **Run and Debug** panel (`Ctrl/Command + Shift + D`) on the left bar, select your build (it should be "awachat (your-stack-name)") for the dropdown menu at the top of the screen, and click the green arrow to start to build (it will build on the device written on the bottom left of your screen)
 
 > If you have multiple devices, redo this step as often as necessary. For example, to change the selected device, redo *Step 4*.
 
@@ -131,6 +131,12 @@ sam delete --stack-name name-of-your-stack
         Are you sure you want to delete the folder name-of-your-stack in S3 which contains the artifacts? [y/N]: y
 # ...
 ```
+
+# A tour of the codebase
+
+## [`chat-application`](../../tree/main/chat-application)
+
+## [`chat-backend`](../../tree/main/chat-application)
 
 # Warm-up tasks
 
