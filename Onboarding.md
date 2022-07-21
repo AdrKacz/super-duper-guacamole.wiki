@@ -42,8 +42,8 @@ Update the *Flutter application* so it only sends the text message `'Hello, Worl
     final Map<String, dynamic> jsonPartialText = partialText.toJson();
     jsonPartialText['text'] = 'Hello, World!';
     types.PartialText.fromJson(jsonPartialText);
-    final String encodedMessage = messageEncode(partialText);
 
+    final String encodedMessage = messageEncode(partialText);
     final types.Message? message =
         messageDecode(encodedMessage, types.Status.sending);
     if (message != null) {
