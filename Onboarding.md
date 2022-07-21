@@ -29,7 +29,9 @@ Welcome to Awa 🪐 Here are the first steps to prepare to add new features, cor
 
 > If a solution is not up to date anymore, please update it.
 
-## Overwrite sent message
+Here are several tasks that will help you understand and get your hands on the project. Don't rush into the solutions. You can solve each problem with a few lines of code.
+
+## Overwrite messages sent
 
 Update the *Flutter application* so it only sends the text message `'Hello, World!'` in a conversation.
 
@@ -58,7 +60,7 @@ Update the *Flutter application* so it only sends the text message `'Hello, Worl
 </details>
 
 
-## Overwrite received message
+## Overwrite messages received
 
 Update the *AWS Backend* so it only sends the text message `'Hello, World!'` in a conversation.
 
@@ -89,9 +91,9 @@ exports.handler = async (event) => {
 </details>
 
 
-## Update condition to ban an user
+## Update condition to ban a user
 
-For now, you'll need at least **2** users to agree on to ban another user. Reduce this number to **1**.
+For now, you'll need at least **2** users to agree to ban another user. You have to reduce this number to **1**.
 
 <details><summary>Solution</summary>
 
@@ -139,9 +141,9 @@ async function addUserToGroup (user, newGroup) {
 
 </details>
 
-## Update notifications on text message
+## Update notifications on a text message
 
-Update the notification you receive when you get a new text message. Replace the body with the content of the text message.
+Update the notification you receive when you get a new text message. You have to replace the body with the content of the text message
 
 <details><summary>Solution</summary>
 
