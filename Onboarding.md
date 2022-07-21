@@ -6,7 +6,7 @@ Welcome to Awa 🪐 Here are the first steps to prepare to add new features, cor
 
 - Add your [GitHub](https://github.com) account to the **Collaborators** of the project (ask @AdrKacz)
 - Install [Flutter](https://docs.flutter.dev/get-started/install)
-    - Set up your environment for **iOS**, **Android]**, or both
+    - Set up your environment for **iOS**, **Android**, or both
 - Get your **AWS credentials** (ask @AdrKacz)
 - Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - Install [Node](https://nodejs.org/en/download/)
@@ -31,21 +31,27 @@ Welcome to Awa 🪐 Here are the first steps to prepare to add new features, cor
 
 ## Overwrite sent message
 
-Update the *Flutter application* so its only sends the message `'Hello, World!'` in a conversation.
+Update the *Flutter application* so it only sends the text message `'Hello, World!'` in a conversation.
 
 <details><summary>Solution</summary>
 
 ```dart
-// chat-application/lib/message.dart
+// chat-application/lib/widgets/chat/main.dart
 // ...
-String messageEncode(types.PartialText partialText) {
-  final String author = User().id;
-  final int createdAt = DateTime.now().millisecondsSinceEpoch;
-  final String id = randomString();
-  final String text = 'Hello, World!';
+  void sendMessage(types.PartialText partialText) {
+    final Map<String, dynamic> jsonPartialText = partialText.toJson();
+    jsonPartialText['text'] = 'Hello, World!';
+    types.PartialText.fromJson(jsonPartialText);
+    final String encodedMessage = messageEncode(partialText);
 
-  return '$author::$createdAt::$id::$text';
-}
+    final types.Message? message =
+        messageDecode(encodedMessage, types.Status.sending);
+    if (message != null) {
+      insertMessage(message);
+      setState(() {});
+      _webSocketConnection.textmessage(encodedMessage);
+    }
+  }
 // ...
 ```
 
@@ -54,10 +60,114 @@ String messageEncode(types.PartialText partialText) {
 
 ## Overwrite received message
 
+Update the *AWS Backend* so it only sends the text message `'Hello, World!'` in a conversation.
+
+<details><summary>Solution</summary>
+
+```js
+// chat-backend/actions/textmessage/app.js
+// ...
+exports.handler = async (event) => {
+  // ...
+  let message = body.message
+  if (id === undefined || groupid === undefined || message === undefined) {
+    throw new Error('id, groupid, and message must be defined')
+  }
+  const messageData = message.split('::')
+
+  const author = messageData[0];
+  const createdAt = messageData[1];
+  const id = messageData[2];
+  const text = 'Hello, World!'
+
+  message = [author, createdAt, id, text].join('::')
+  // ...
+}
+// ...
+```
+
+</details>
+
+
 ## Update condition to ban an user
+
+For now, you'll need at least **2** users to agree on to ban another user. Reduce this number to **1**.
+
+<details><summary>Solution</summary>
+
+```sh
+cd chat-backend
+yarn deploy --config-env <your-config-env> --guided
+# ...
+        Parameter ConfirmationRequired [2]: 1
+# ...
+        PutFirebaseTokenFunction may not have authorization defined, Is this okay? [y/N]: y # Not related to this task
+# ...
+Previewing CloudFormation changeset before deployment
+======================================================
+Deploy this changeset? [y/N]: y
+# ...
+```
+
+</details>
 
 ## Update notifications on change group
 
-## Update notifications on next message
+Update the notification you receive when you get a new group. The new notification should have the title `'Hello'` and the body `'World!'`.
+
+```js
+// chat-backend/switchgroup/app.js
+// ...
+async function addUserToGroup (user, newGroup) {
+  // ...
+  const publishEarlyUsersSendNotificationCommand = new PublishCommand({
+    TopicArn: SEND_NOTIFICATION_TOPIC_ARN,
+    Message: JSON.stringify({
+      users: earlyUsers,
+      notification: {
+        title: 'Hello',
+        body: 'World!'
+      }
+    })
+  })
+  // ...
+}
+// ...
+```
+
+## Update notifications on text message
+
+Update the notification you receive when you get a new text message. Replace the body with the content of the text message.
+
+```js
+// chat-backend/actions/textmessage/app.js
+// ...
+exports.handler = async (event) => {
+  // ...
+  const message = body.message
+  if (id === undefined || groupid === undefined || message === undefined) {
+    throw new Error('id, groupid, and message must be defined')
+  }
+  const messageData = message.split('::')
+
+  const author = messageData[0];
+  const createdAt = messageData[1];
+  const id = messageData[2];
+  const text = messageData[3].slice(3).join('::')
+  // ...
+  const publishSendNotificationCommand = new PublishCommand({
+    TopicArn: SEND_NOTIFICATION_TOPIC_ARN,
+    Message: JSON.stringify({
+      topic: `group-${groupid}`,
+      notification: {
+        title: 'Les gens parlent 🎉',
+        body: text
+      }
+    })
+  })
+}
+// ...
+```
+
 
 
