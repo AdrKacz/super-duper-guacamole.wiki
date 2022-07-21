@@ -115,6 +115,8 @@ Deploy this changeset? [y/N]: y
 
 Update the notification you receive when you get a new group. The new notification should have the title `'Hello'` and the body `'World!'`.
 
+<details><summary>Solution</summary>
+
 ```js
 // chat-backend/switchgroup/app.js
 // ...
@@ -135,9 +137,13 @@ async function addUserToGroup (user, newGroup) {
 // ...
 ```
 
+</details>
+
 ## Update notifications on text message
 
 Update the notification you receive when you get a new text message. Replace the body with the content of the text message.
+
+<details><summary>Solution</summary>
 
 ```js
 // chat-backend/actions/textmessage/app.js
@@ -169,5 +175,6 @@ exports.handler = async (event) => {
 // ...
 ```
 
+</details>
 
 
