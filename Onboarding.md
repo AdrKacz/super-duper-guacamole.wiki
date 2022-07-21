@@ -4,10 +4,10 @@ Welcome to Awa 🪐 Here are the first steps to prepare to add new features, cor
 
 ## Prerequisite
 
-- Add your [GitHub](https://github.com) account to the **Collaborators** of the project (ask @AdrKacz)
+- Add your [GitHub](https://github.com) account to the **Collaborators** of the project (ask [@AdrKacz](https://github.com/AdrKacz))
 - Install [Flutter](https://docs.flutter.dev/get-started/install)
     - Set up your environment for **iOS**, **Android**, or both
-- Get your **AWS credentials** (ask @AdrKacz)
+- Get your **AWS credentials** (ask [@AdrKacz](https://github.com/AdrKacz))
 - Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - Install [Node](https://nodejs.org/en/download/)
     - Set up your environment for [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) and [yarn](https://yarnpkg.com/getting-started/install)
