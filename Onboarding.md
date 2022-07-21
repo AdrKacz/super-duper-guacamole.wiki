@@ -25,9 +25,120 @@ Welcome to Awa 🪐 Here are the first steps to prepare to add new features, cor
 
 [![](https://mermaid.ink/svg/pako:eNp9U8GOgjAQ_ZWmJ0w0e_ewiUY3a7JriJB4WPZQ6IjNQkvaEmPEf99Ci1R0lwO0b9483kynF5wJCniOD4U4ZUciNYqXCU84Mo-q01yS6ojeilprkIuqKlhGNBMcfTkMeeC3TWsfg75rXQXta3IH71WwhxRFIvsBfR_aCs0OTivwN44GnD5aYxJSomAQ6pEd5EwZh0G_mDxywjotmDoG7vvPfxb7aEgf0HAzoNSIZl1z2hbe6jqpD1KmlCy6WGA3CtntBM1mr6iJtlEzMKO6qoTUN6rbe_47h07d9jmOQ7TmtBKM90QTu2v2k3ibax3EkuU5yGYoqUs3wdktiF7QJyhFcvBp4caSdkCoYewl09AVs0qD1ZmTUqyWfmPbhUu1Q9IaaNoCmt7SiGRtNEMljTXXH5K1YIrwZ6YZH_JI1Od22eO56dV9opMyQ3WXfoPtcT5eF6s0MtRxn6ovmfrrB34V1iGe4hJkSRg11_jSIgnWRyghwXOz5FBrSYoEJ_xqqHVFiYY1ZVpIPD-QQsEUk1qL6MwzPNeyhp60YsRMeelY118pf1z4)](https://mermaid.live/edit#pako:eNp9U8GOgjAQ_ZWmJ0w0e_ewiUY3a7JriJB4WPZQ6IjNQkvaEmPEf99Ci1R0lwO0b9483kynF5wJCniOD4U4ZUciNYqXCU84Mo-q01yS6ojeilprkIuqKlhGNBMcfTkMeeC3TWsfg75rXQXta3IH71WwhxRFIvsBfR_aCs0OTivwN44GnD5aYxJSomAQ6pEd5EwZh0G_mDxywjotmDoG7vvPfxb7aEgf0HAzoNSIZl1z2hbe6jqpD1KmlCy6WGA3CtntBM1mr6iJtlEzMKO6qoTUN6rbe_47h07d9jmOQ7TmtBKM90QTu2v2k3ibax3EkuU5yGYoqUs3wdktiF7QJyhFcvBp4caSdkCoYewl09AVs0qD1ZmTUqyWfmPbhUu1Q9IaaNoCmt7SiGRtNEMljTXXH5K1YIrwZ6YZH_JI1Od22eO56dV9opMyQ3WXfoPtcT5eF6s0MtRxn6ovmfrrB34V1iGe4hJkSRg11_jSIgnWRyghwXOz5FBrSYoEJ_xqqHVFiYY1ZVpIPD-QQsEUk1qL6MwzPNeyhp60YsRMeelY118pf1z4)
 
+# Quick note on security
+
+1. Don't share the link to connect to the [AWS Console](https://signin.aws.amazon.com/)
+2. Don't use a simple password for your user
+3. Do activate MFA for your user
+  1. Go to [IAM](https://console.aws.amazon.com/iamv2/)
+  2. Select **Add MFA** and follow the instruction
+4. If you think you leak your credentials at any point, don't wait. Ask for help and revoke your account.
+
+# Set-up your environment
+
+1. Clone the repository to your local machine
+
+```sh
+git clone https://github.com/AdrKacz/super-duper-guacamole.git
+cd super-duper-guacamole
+```
+
+2. Create your development environment in AWS
+
+> For simplicity, please replace `name-of-your-development-environment` and `name-of-your-stack` with `dev-your-name`
+
+```sh
+cd chat-backend
+yarn run deploy --config-env name-of-your-development-environment --guided
+# ...
+        Stack Name [sam-app]: name-of-your-stack # for simplicity, prefer to use the name-of-your-development-environment if possible
+# You can select the default for almost all the parameters. You will be able to edit them at any moment with the same command
+        Confirm changes before deploy [y/N]: y # Don't forget to overwrite this parameter
+# ...
+        PutFirebaseTokenFunction may not have authorization defined, Is this okay? [y/N]: y # Don't forget to overwrite this parameter
+# ...
+# Take time to review all the resources AWS SAM will create for you. Then, imagine you had to make them yourself.
+Previewing CloudFormation changeset before deployment
+======================================================
+Deploy this changeset? [y/N]: y
+# ...
+# AWS SAM will create your environment
+Outputs
+# ...
+Key                 WebSocketURI                                                                                                                                    
+Description         The WSS Protocol URI to connect to                                                                                                              
+Value               your-web-socket-uri                                                                                
+
+Key                 HttpURI                                                                                                                                         
+Description         The HTTPS API URI to connect to                                                                                                                 
+Value               your-http-uri  
+```
+
+3. Open `.vscode/launch.json` and create your development build config. *You will use this config to build your application on an emulator or device.
+
+```
+// ...
+  "configurations": [
+    // ...
+    {
+            "name": "awachat (your-stack-name)",
+            "cwd": "chat-application",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "toolArgs": [
+                "--dart-define",
+                "WEBSOCKET_ENDPOINT=your-web-socket-uri",
+                "--dart-define",
+                "NOTIFICATION_HTTP_ENDPOINT=your-http-uri"
+            ]
+        },
+  ]
+// ...
+```
+
+4. Open a device to run your application *(you can skip this step if you plug your physical device into your computer and plan to use it for debugging)*
+  1. Open `Flutter: Select Device`
+    1. Click on the tab next to `Dart DevTools` in the bottom right corner of your screen
+    2. Or, enter `Ctrl/Command + Shift + P` and type `Flutter: Select Device`
+  2. Select a device from the list *(you can emulate multiple devices)*
+
+5. Open the **Run and Debug** (`Ctrl/Command + Shift + D`) on the left bar, select your build (it should be "awachat (your-stack-name)") for the dropdown menu at the top of the screen, and click the green arrow to start to build (it will build on the device written on the bottom left of your screen)
+
+> If you have multiple devices, redo this step as often as necessary. For example, to change the selected device, redo *Step 4*.
+
+You should now be able to use the app on the emulator or your device and see the logs in real-time in the **Debug Console** tab (`Ctrl/Command + Shift + Y`) 🎉
+
+## I forgot to note my `WebSocketURI` and my `HttpURI`
+
+No worries 😉 
+
+1. Connect to the [AWS console](https://signin.aws.amazon.com/)
+
+2. Go to **Stacks** in [CloudFormation](https://console.aws.amazon.com/cloudformation/).
+
+*Don't forget to select the correct region on the top right corner of your screen*
+
+3. Select your stack. It should have the value of the parameter `Stack Name` you wrote.
+
+4. Go to the **Outputs** tabs. You should see the missing `URI`'s.
+
+## I'm done! How do I delete everything I created?
+
+```
+sam delete --stack-name name-of-your-stack
+        Are you sure you want to delete the stack name-of-your-stack in the region eu-west-3 ? [y/N]: y
+        Are you sure you want to delete the folder name-of-your-stack in S3 which contains the artifacts? [y/N]: y
+# ...
+```
+
 # Warm-up tasks
 
 > If a solution is not up to date anymore, please update it.
+
+```sh
+aws cloudformation delete-stack --stack-name name-of-your-stack
+```
 
 Here are several tasks that will help you understand and get your hands on the project. Don't rush into the solutions. You can solve each problem with a few lines of code.
 
