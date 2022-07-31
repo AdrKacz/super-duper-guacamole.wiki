@@ -10,6 +10,7 @@
 * *(Adrien)* Quelle fréquence pour ce genre de point pour accorder nos visions ?
 * *(Adrien)* Comment procéder pour une meilleure préparation de l'ordre du jour (*Wiki*, *Issues*, *Discussions*, autres) ?
 * *(Adrien)* Comment préférez-vous communiquez et échanger pour se mettre régulièrement à jour *(sans que ce soit trop prenant)* ?
+* *(Adrien)* Comment améliorer la rétention des utilisateurs ?
 
 ### Solutions
 
