@@ -33,9 +33,12 @@ Valeurs véhiculées : la rencontre entre amis, pour sortir dans la semaine et s
 
 # PLAN DE COMMUNICATION
 
-Dans l'idéal (je sais que ce n'est pas facile mais bon, va falloir trouver des idées...)
-Insta et FB: 3 posts/semaine lundi, mercredi et jeudi à 18h
-Twitter: 1/jour
+| Réseau social| Nb de post(s)/semaine| Jour(s)| Heure de publication|
+|:----------|:----------|:----------|:----------|
+| Facebook|3|Lundi; Mercredi; Vendredi|16h|
+| Instagram   | 3| Lundi; Mercredi; Vendredi| 19h|
+| Twitter| 5| Lundi au Vendredi| 12h-13h|
+| TikTok    | 1| Peu importe | Peu importe   |
 
 # BUDGET
 
