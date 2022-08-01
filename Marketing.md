@@ -33,6 +33,9 @@ Valeurs véhiculées : la rencontre entre amis, pour sortir dans la semaine et s
 
 # PLAN DE COMMUNICATION
 
+Dans l'idéal (je sais que ce n'est pas facile mais bon, va falloir trouver des idées...)
+Insta et FB: 3 posts/semaine
+Twitter: 1/jour
 
 # BUDGET
 
