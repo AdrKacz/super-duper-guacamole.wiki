@@ -1,11 +1,9 @@
-# Stratégie de communication AWA
+# OBJECTIFS
+- Gagner en utilisateurs : 1000 utilisateurs fin décembre
+- Gagner en notoriété : 300 abonnés sur la page FB et Insta en décembre
+- S’installer sur le marché comme l’app de rencontre pour amis
 
-## OBJECTIFS
-Gagner en utilisateurs : 1000 utilisateurs fin décembre
-Gagner en notoriété : 300 abonnés sur la page FB et Insta en décembre
-S’installer sur le marché comme l’app de rencontre pour amis
-
-## CIBLE
+# CIBLE
 | Forces  | Faiblesses |
 |:----------|:----------|
 | Application destinée à la rencontre en amis   | Application encore inconnue du grand public    |
@@ -19,20 +17,24 @@ S’installer sur le marché comme l’app de rencontre pour amis
 | On surfe sur la tendance Tinder mais version « amis »    |   |
 | Marché qui démarre à peine    |    |
 
-## STYLE DE COMMUNICATION
+# STYLE DE COMMUNICATION
 Fun et bonne humeur (attention à ne pas tomber dans l’enfantin)
 Langage de « jeune » puisque destiné aux étudiants.
 
 Valeurs véhiculées : la rencontre entre amis, pour sortir dans la semaine et surtout, l'application n'est pas une application de rencontre amoureuse/sexuelles
 
-## LES CANAUX DE COMMUNICATION
+# LES CANAUX DE COMMUNICATION
 - [Instagram Awa](https://www.instagram.com/awachat.app/)
 - [Page facebook Awa](https://www.facebook.com/Awa.applicationmobile)
 - TikTok: à mettre en place
 - [Twitter Awa](https://twitter.com/awa_chat): à revoir
 - [Site web Awa](https://www.awa-chat.me)
+- Via les universités
 
-## BUDGET
+# PLAN DE COMMUNICATION
+
+
+# BUDGET
 
 À définir
 
