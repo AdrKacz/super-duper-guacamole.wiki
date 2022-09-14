@@ -11,6 +11,7 @@ Welcome to Awa 🪐 Here are the first steps to prepare to add new features, cor
 - Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 - Install [Node](https://nodejs.org/en/download/)
     - Set up your environment for [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) and [yarn](https://yarnpkg.com/getting-started/install)
+- Install the [SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install-mac.html)
 
 ## Useful resources
 
