@@ -46,13 +46,14 @@ cd super-duper-guacamole
 
 2. Create your development environment in AWS
 
-> For simplicity, please replace `name-of-your-development-environment` and `name-of-your-stack` with `dev-your-name`
+> For simplicity, please replace `name-of-your-development-environment` and `name-of-your-stack` with `dev-[your-name]`
 
 ```sh
 cd chat-backend
 yarn run deploy --config-env name-of-your-development-environment --guided
 # ...
-        Stack Name [sam-app]: name-of-your-stack # for simplicity, prefer to use the name-of-your-development-environment if possible
+        Stack Name [sam-app]: name-of-your-stack # for simplicity, prefer to use the dev-[your-name] if possible
+        AWS Region [us-east-1]: eu-west-3
 # You can select the default for almost all the parameters. You will be able to edit them at any moment with the same command
         Confirm changes before deploy [y/N]: y # Don't forget to overwrite this parameter
 # ...
