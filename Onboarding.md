@@ -76,7 +76,11 @@ Description         The HTTPS API URI to connect to
 Value               your-http-uri  
 ```
 
-3. Open `.vscode/launch.json` and create your development build config. *You will use this config to build your application on an emulator or device.
+> You only have to use `--guided` once. Simply run `yarn run deploy --config-env name-of-your-development-environment`.
+
+> You can edit the configuration in `samconfig.toml` under `name-of-your-development-environment` or with `--guided`.
+
+3. Open `.vscode/launch.json` and create your development build config. *You will use this config to build your application on an emulator or device.*
 
 ```
 // ...
