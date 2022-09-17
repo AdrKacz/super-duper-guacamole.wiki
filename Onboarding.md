@@ -78,6 +78,10 @@ Value               your-http-uri
 
 > You only have to use `--guided` once. Simply run `yarn run deploy --config-env name-of-your-development-environment`.
 
+> If you encounter errors related to S3 bucket missing, you can add the option `--resolve-s3`
+
+> If you encounter errors related to `[CAPABILITY_IAM]`, you can add the option `--capabilities CAPABILITY_IAM`
+
 > You can edit the configuration in `samconfig.toml` under `name-of-your-development-environment` or with `--guided`.
 
 3. Open `.vscode/launch.json` and create your development build config. *You will use this config to build your application on an emulator or device.*
