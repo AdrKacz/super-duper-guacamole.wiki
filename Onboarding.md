@@ -5,7 +5,8 @@ Welcome to Awa 🪐 Here are the first steps to prepare to add new features, cor
 ## Prerequisite
 
 - Add your [GitHub](https://github.com) account to the **Collaborators** of the project (ask [@AdrKacz](https://github.com/AdrKacz))
-- Install [Flutter](https://docs.flutter.dev/get-started/install) or follow these instructions [Medium](https://levelup.gitconnected.com/how-to-install-flutter-on-macos-6e65dc592449)
+- Install [Flutter](https://docs.flutter.dev/get-started/install)
+    - Follow these instructions on [Medium](https://levelup.gitconnected.com/how-to-install-flutter-on-macos-6e65dc592449) if you have troubles with Flutter installation guide.
     - Set up your environment for **iOS**, **Android**, or both
 - Get your **AWS credentials** (ask [@AdrKacz](https://github.com/AdrKacz))
 - Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
