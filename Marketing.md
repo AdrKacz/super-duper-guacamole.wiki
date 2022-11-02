@@ -44,3 +44,6 @@ Valeurs véhiculées : la rencontre entre amis, pour sortir dans la semaine et s
 
 À définir
 
+# PITCH DECK
+
+[Pitch deck Awa](https://www.canva.com/design/DAFQDy-35j8/BPVlhqiSm8APYHf14g_gHg/view?utm_content=DAFQDy-35j8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
