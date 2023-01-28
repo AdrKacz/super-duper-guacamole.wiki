@@ -3,6 +3,18 @@
 - Gagner en notoriété : 300 abonnés sur la page FB et Insta en décembre
 - S’installer sur le marché comme l’app de rencontre pour amis
 
+## Pour les slides de présentation de l'application :
+| Slide number  | Image  | Goal | Text  |
+|:----------|:----------|:----------|:----------|
+| 1 | `onboard-page-1.gif` | Who's Awa | Salut, je suis Awa. <br/> Je vais te présenter l'application. |
+| 2 | `onboard-page-2.gif` | To enter in a group | Je vais te faire entrer dans un groupe de conversation. <br/>Tu y seras totalement anonyme, tu n'as pas besoin de créer un profil. |
+| 3 | `onboard-page-3.gif` | To leave a group   | Tu ne seras que dans un groupe à la fois. <br/>Touche *`door icon`* en haut à droite de ton écran pour partir explorer un autre groupe. |
+| 4 | `onboard-page-4.gif` | Report, ban someone...  | Si un message t'offense, reste appuyé dessus. <br/>Tu pourras le supprimer, me le signaler, ou bien expulser du groupe la personne qui l'a écrit. |
+| 5 | `onboard-page-5.gif` | Call to action | Hâte de te faire de nouveaux potes ? |
+| 6   | `load-group.gif`| Looking for a group | Je cherche un groupe. <br/> Je te préviendrai dès que j'en aurai trouvé un. |
+| 7   | `location-first-time.gif`| Questions | Pour te placer un groupe qui te correspond, je dois en savoir plus sur toi. <br/> Tu pourras changer tes réponses à tout moment en touchant ton avatar.|  
+| **Errors** | `error.gif` | Errors | ... |
+
 # CIBLE
 | Forces  | Faiblesses |
 |:----------|:----------|
